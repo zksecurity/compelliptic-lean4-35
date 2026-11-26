@@ -499,13 +499,13 @@ instance (E : SWCurve F) : AddCommGroup (SWPoint E) where
   nsmul := binNsmul sw_add (SWPoint.zero E)
   nsmul_zero P := binNsmul_zero _ _ P
   nsmul_succ n P := by
-    haveI := instIsElliptic E
+    have := instIsElliptic E
     refine binNsmul_succ ?_ ?_ n P
     · exact fun a b c => SWPoint.ext_pair (add_assoc E.B_nonzero a.onCurve b.onCurve c.onCurve)
     · exact fun a => SWPoint.ext_pair (ShortWeierstrass.add_zero E.A (a.x, a.y))
   zsmul := zsmulRec
   add_assoc P Q R := by
-    haveI := instIsElliptic E
+    have := instIsElliptic E
     exact SWPoint.ext_pair (add_assoc E.B_nonzero P.onCurve Q.onCurve R.onCurve)
   zero_add P := SWPoint.ext_pair (ShortWeierstrass.zero_add E.A (P.x, P.y))
   add_zero P := SWPoint.ext_pair (ShortWeierstrass.add_zero E.A (P.x, P.y))

@@ -161,7 +161,7 @@ structure IsValidTonelliShanks {F : Type*} [Field F] [Fintype F]
   primitivity certificate (`rootOfUnity^(2^(S-1)) ≠ 1 = rootOfUnity^(2^S)`); the exponentiation has
   a field-sized base, so this leg uses `native_decide`. -/
   rootOfUnity_order : orderOf rootOfUnity = 2^twoAdicity := by
-    haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+    have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
     refine orderOf_eq_prime_pow (p := 2) ?_ ?_ <;> native_decide
 
 /-- The data Tonelli–Shanks needs for a field `F`: the 2-adic factorization
